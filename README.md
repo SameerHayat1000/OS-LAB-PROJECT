@@ -64,3 +64,7 @@ Delete a task:
 GitHub Actions will automatically check,
 test and package the application whenever
 code is pushed to the repository.
+
+## Pull Request CI Demonstration
+
+This change verifies that GitHub Actions also runs when a pull request is opened against the main branch.

@@ -1,0 +1,70 @@
+
+name: Task Manager CI Pipeline
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+
+  source-check:
+    name: Source Code Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python Syntax
+        run: python -m compileall -q task_manager.py tests
+
+
+  test:
+    name: Automated Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Automated Tests
+        run: python -m pytest -v
+
+
+  package:
+    name: Build and Package Application
+    runs-on: ubuntu-latest
+    needs: [source-check, test]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Create Application Package
+        run: |
+          mkdir -p dist
+          zip -r dist/task-manager-${{ github.run_number }}.zip \
+            task_manager.py README.md requirements.txt
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-manager-${{ github.run_number }}
+          path: dist/*.zip
+          retention-days: 7

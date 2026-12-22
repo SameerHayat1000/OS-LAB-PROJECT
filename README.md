@@ -23,7 +23,7 @@ Clone the repository:
 
 Navigate to the project:
 
-    cd task-manager-ci
+    cd OS-LAB-PROJECT
 
 Create a virtual environment:
 
